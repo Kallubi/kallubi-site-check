@@ -1,4 +1,4 @@
-/* Kallubi Site Check 1.1.0 · page logic. No inline JS, no third-party code except Cloudflare Turnstile (only when configured).
+/* Kallubi Site Check 1.2.0 · page logic. No inline JS, no third-party code except Cloudflare Turnstile (only when configured).
    All values from the report are escaped before they reach the page. */
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
       lead: 'Warning signs of fake sites, HTTPS, security headers, outdated code, DNS and speed – in one passive check. We load the public page once, like a normal visitor. No attacks, no scans.',
       label: 'Website address', go: 'Check', hint: 'Only the start page is loaded. Results are cached for 10 minutes.', try: 'Try:',
       loading: 'Checking', step1: 'Check the address and DNS', step2: 'Load the start page once', step3: 'Look up the certificate in public logs', step4: 'Read headers, code and forms', step5: 'Put the report together',
-      whatH: 'What we check', f1h: 'Warning signs', f1p: 'Look-alike names, very young domains, fields asking for recovery words, fake login windows.', f1pG: 'Google Safe Browsing, look-alike names, very young domains, fields asking for recovery words, fake login windows.',
+      whatH: 'What we check', f1h: 'Warning signs', f1p: 'Public warning list (CERT Polska), look-alike names, very young domains, fields asking for recovery words, fake login windows.', f1pG: 'Google Safe Browsing, public warning list (CERT Polska), look-alike names, very young domains, fields asking for recovery words, fake login windows.',
       f2h: 'HTTPS & certificate', f2p: 'Encryption, redirect to HTTPS, certificate lifetime from public CT logs, HSTS, mixed content.',
       f3h: 'Security headers', f3p: 'Content Security Policy, clickjacking protection, nosniff, referrer and permissions policy, cookies.',
       f4h: 'Code & libraries', f4p: 'Outdated JavaScript libraries with known flaws, scripts from other servers without integrity check.',
@@ -23,7 +23,7 @@
       fairH: 'Fair and private', fair1: 'Passive only: one page load plus robots.txt and security.txt – no port scans, no attacks, no logins.',
       fair2: 'Privacy: we do not store your IP address, the addresses you check or your results. The daily limit uses a salted fingerprint that is deleted every day. A report stays in a short cache for 10 minutes, linked only to the checked address, never to you.',
       fair3: 'Abuse protection: Cloudflare Turnstile, a daily limit per visitor and a limit per checked site.',
-      fair4: 'To answer, the domain name (never your data) goes to Cloudflare DNS, SSLMate Cert Spotter (certificates) and rdap.org (domain age).',
+      fair4: 'To answer, the domain name (never your data) goes to Cloudflare DNS, SSLMate Cert Spotter (certificates) and rdap.org (domain age). The public warning list of CERT Polska is downloaded as a whole; the address you check is never sent there.',
       fair4g: 'The checked address without its query part goes to Google Safe Browsing.',
       gsbNote: 'About Google Safe Browsing: Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.',
       disc: 'Important: Kallubi Site Check never says a site is "safe". "No warning signs found" only means our automatic, passive checks found nothing at this moment. Scammers change sites quickly. Never enter recovery words or private keys on any website. No liability for decisions based on this report.',
@@ -57,7 +57,7 @@
       lead: 'Warnzeichen für gefälschte Seiten, HTTPS, Sicherheits-Header, veralteter Code, DNS und Tempo – in einer passiven Prüfung. Wir laden die öffentliche Seite einmal, wie ein normaler Besucher. Keine Angriffe, keine Scans.',
       label: 'Adresse der Website', go: 'Prüfen', hint: 'Geladen wird nur die Startseite. Ergebnisse bleiben 10 Minuten zwischengespeichert.', try: 'Beispiele:',
       loading: 'Prüfe', step1: 'Adresse und DNS prüfen', step2: 'Startseite einmal laden', step3: 'Zertifikat in öffentlichen Logs nachschlagen', step4: 'Header, Code und Formulare lesen', step5: 'Bericht zusammenstellen',
-      whatH: 'Was wir prüfen', f1h: 'Warnzeichen', f1p: 'Ähnliche Namen wie bekannte Marken, sehr junge Domains, Felder für Wiederherstellungswörter, falsche Login-Fenster.', f1pG: 'Google Safe Browsing, ähnliche Namen wie bekannte Marken, sehr junge Domains, Felder für Wiederherstellungswörter, falsche Login-Fenster.',
+      whatH: 'Was wir prüfen', f1h: 'Warnzeichen', f1p: 'Öffentliche Warnliste (CERT Polska), ähnliche Namen wie bekannte Marken, sehr junge Domains, Felder für Wiederherstellungswörter, falsche Login-Fenster.', f1pG: 'Google Safe Browsing, öffentliche Warnliste (CERT Polska), ähnliche Namen wie bekannte Marken, sehr junge Domains, Felder für Wiederherstellungswörter, falsche Login-Fenster.',
       f2h: 'HTTPS & Zertifikat', f2p: 'Verschlüsselung, Umleitung auf HTTPS, Laufzeit des Zertifikats aus öffentlichen CT-Logs, HSTS, gemischte Inhalte.',
       f3h: 'Sicherheits-Header', f3p: 'Content Security Policy, Schutz vor Clickjacking, nosniff, Referrer- und Permissions-Policy, Cookies.',
       f4h: 'Code & Bibliotheken', f4p: 'Veraltete JavaScript-Bibliotheken mit bekannten Lücken, Skripte von fremden Servern ohne Integritätsprüfung.',
@@ -66,7 +66,7 @@
       fairH: 'Fair und privat', fair1: 'Nur passiv: ein Seitenaufruf plus robots.txt und security.txt – keine Port-Scans, keine Angriffe, keine Logins.',
       fair2: 'Datenschutz: Wir speichern weder deine IP-Adresse noch die geprüften Adressen oder deine Ergebnisse. Für das Tageslimit nutzen wir einen gesalzenen Fingerabdruck, der jeden Tag gelöscht wird. Ein Bericht liegt 10 Minuten in einem kurzen Zwischenspeicher, verknüpft nur mit der geprüften Adresse, nie mit dir.',
       fair3: 'Schutz vor Missbrauch: Cloudflare Turnstile, ein Tageslimit pro Besucher und ein Limit pro geprüfter Seite.',
-      fair4: 'Für die Antwort geht nur der Domainname (nie deine Daten) an Cloudflare DNS, SSLMate Cert Spotter (Zertifikate) und rdap.org (Alter der Domain).',
+      fair4: 'Für die Antwort geht nur der Domainname (nie deine Daten) an Cloudflare DNS, SSLMate Cert Spotter (Zertifikate) und rdap.org (Alter der Domain). Die öffentliche Warnliste von CERT Polska laden wir als Ganzes; die geprüfte Adresse geht nie dorthin.',
       fair4g: 'Die geprüfte Adresse ohne ihren Abfrage-Teil geht an Google Safe Browsing.',
       gsbNote: 'Zu Google Safe Browsing: Google bemüht sich um möglichst genaue und aktuelle Informationen über unsichere Webseiten. Google kann aber nicht garantieren, dass diese Informationen vollständig und fehlerfrei sind: Manche riskanten Seiten werden eventuell nicht erkannt, und manche sicheren Seiten werden eventuell irrtümlich gemeldet.',
       disc: 'Wichtig: Kallubi Site Check sagt nie, dass eine Seite „sicher“ ist. „Keine Warnzeichen gefunden“ heißt nur, dass unsere automatischen, passiven Prüfungen in diesem Moment nichts gefunden haben. Betrüger ändern Seiten schnell. Gib nie Wiederherstellungswörter oder private Schlüssel auf einer Website ein. Keine Haftung für Entscheidungen auf Grundlage dieses Berichts.',
@@ -130,11 +130,29 @@
       : '<b>Warning – The site ahead may contain malware.</b> Attackers might attempt to install dangerous apps on your device that steal or delete your information (for example, photos, passwords, messages, and credit cards).');
     return out.join(' ') + ' <span class="sc-gsb-adv">' + ext(GSB_LINK.adv, de ? 'Advisory provided by Google (Hinweis von Google)' : 'Advisory provided by Google') + '</span>';
   }
+  var CERT_LINK = 'https://cert.pl/en/warning-list/';
+  function certHits(d) { var h = Array.isArray(d.hits) ? d.hits.slice(0, 5) : []; return h.filter(function (x) { return x && typeof x.entry === 'string' && typeof x.host === 'string'; }); }
+  function certTime(d) { try { var t = new Date(d.listed_at); return isNaN(t) ? '' : t.toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+  function certFail(d, L) {
+    var de = L === 'de';
+    var parts = certHits(d).map(function (x) {
+      return C(x.entry) + (x.entry !== x.host ? (de ? ' (gilt auch für ' + C(x.host) + ')' : ' (also covers ' + C(x.host) + ')') : '');
+    });
+    if (!parts.length) parts = [de ? 'Diese Adresse' : 'This address'];
+    return (de ? '<b>Gemeldet bei CERT Polska.</b> ' + parts.join(', ') + ' steht auf der öffentlichen Warnliste von CERT Polska (gefährliche Seiten, vor allem Phishing und Betrug). Ein Eintrag ist eine Meldung, kein Beweis. Gib hier keine Daten ein.'
+               : '<b>Reported to CERT Polska.</b> ' + parts.join(', ') + ' is on the public warning list of CERT Polska (dangerous sites, mostly phishing and fraud). A listing is a report, not proof. Do not enter any data here.') +
+      ' <span class="sc-gsb-adv">' + ext(CERT_LINK, de ? 'Quelle: CERT Polska' : 'Source: CERT Polska') + '</span>';
+  }
   function gsbValid(d) { return !!(d && d.expires && Date.parse(d.expires) > Date.now()); }
   var GSB_NA = { en: { not_configured: 'Not available right now (not set up yet).', key: 'Not available right now.', quota: 'Not available right now (daily quota reached).', service: 'Google Safe Browsing could not be asked right now.', expired: 'This result is too old. Please run the check again to see a current answer from Google.' },
                  de: { not_configured: 'Gerade nicht verfügbar (noch nicht eingerichtet).', key: 'Gerade nicht verfügbar.', quota: 'Gerade nicht verfügbar (Tageskontingent erreicht).', service: 'Google Safe Browsing konnte gerade nicht gefragt werden.', expired: 'Dieses Ergebnis ist zu alt. Bitte prüfe noch einmal, um eine aktuelle Antwort von Google zu sehen.' } };
   var IT = {
     en: {
+      'signs.certpl': { t: 'CERT Polska warning list', s: {
+          pass: function (d) { return 'Not on the public warning list of CERT Polska' + (certTime(d) ? ' (list from ' + esc(certTime(d)) + ')' : '') + '. ' + ext(CERT_LINK, 'Source: CERT Polska'); },
+          fail: function (d) { return certFail(d, 'en'); },
+          info: function () { return 'The CERT Polska warning list could not be loaded right now.'; } },
+        w: 'CERT Polska (the national CERT of Poland, run by NASK) publishes a list of domains used for phishing and fraud; many entries are international. We download the whole list and compare on our server, so the address you check is never sent to CERT Polska. Not being listed is no proof of safety. Independent use, no partnership with CERT Polska.' },
       'signs.gsb': { t: 'Google Safe Browsing', s: {
           pass: function () { return 'Google Safe Browsing does not list this address as suspected phishing, malware or unwanted software at the moment.'; },
           fail: function (d) { return gsbValid(d) ? gsbFail(d, 'en') : esc(GSB_NA.en.expired); },
@@ -174,7 +192,7 @@
       'tls.redirect': { t: 'Redirect from http:// to https://', s: {
           pass: function () { return 'Visitors who type http:// are sent to the secure version.'; },
           warn: function (d) { return 'The http:// version does not redirect to HTTPS (status ' + esc(d.status) + ').'; },
-          info: function () { return 'The http:// version did not answer or could not be checked.'; } }, f: 'Redirect all http:// requests with 301 to https://.' },
+          info: function (d) { return d.sameZone ? 'Not measurable from our server: this site runs in the same Cloudflare zone as Site Check, and Cloudflare skips its edge rules for our own request.' : 'The http:// version did not answer or could not be checked.'; } }, f: 'Redirect all http:// requests with 301 to https://.' },
       'tls.cert': { t: 'Certificate lifetime', s: {
           pass: function (d) { return 'Newest public certificate valid until ' + esc(fmtDate(d.until)) + ' (' + d.days + ' days)' + (d.issuer ? ', issued by ' + esc(d.issuer) : '') + '.'; },
           warn: function (d) { return 'The newest public certificate expires in ' + d.days + ' days (' + esc(fmtDate(d.until)) + ').'; },
@@ -234,7 +252,7 @@
           info: function () { return 'No e-mail setup found for this domain.'; } } },
       'perf.ttfb': { t: 'Response time', s: { pass: function (d) { return d.ms + ' ms until the first byte.'; }, warn: function (d) { return d.ms + ' ms until the first byte – a bit slow.'; }, fail: function (d) { return d.ms + ' ms until the first byte – slow.'; } } },
       'perf.size': { t: 'Page size (HTML)', s: { pass: function (d) { return d.kb + ' KB.'; }, warn: function (d) { return d.kb + ' KB – quite large.'; }, fail: function (d) { return d.kb + ' KB' + (d.truncated ? '+' : '') + ' – very large.'; } } },
-      'perf.compression': { t: 'Compression', s: { pass: function (d) { return C(d.encoding) + ' is used.'; }, warn: function () { return 'The page is sent without compression.'; }, info: function () { return 'Not compressed (page is tiny).'; } } },
+      'perf.compression': { t: 'Compression', s: { pass: function (d) { return C(d.encoding) + ' is used.'; }, warn: function () { return 'The page is sent without compression.'; }, info: function (d) { return d.sameZone ? 'Not measurable from our server: in the same Cloudflare zone, Cloudflare compresses only for visitors, not for our own request.' : 'Not compressed (page is tiny).'; } } },
       'perf.redirects': { t: 'Redirects', s: { pass: function (d) { return d.count ? d.count + ' redirect.' : 'No redirect.'; }, warn: function (d) { return d.count + ' redirects before the page – each one costs time.'; } } },
       'perf.resources': { t: 'Files on the page', s: { info: function (d) { return d.scripts + ' scripts, ' + d.styles + ' stylesheets, ' + d.images + ' images, ' + d.iframes + ' frames.'; }, warn: function (d) { return 'Many files: ' + d.scripts + ' scripts, ' + d.styles + ' stylesheets.'; } } },
       'perf.cache': { t: 'Caching', s: { info: function (d) { return d.value ? 'Cache-Control: ' + C(d.value) : 'No Cache-Control header.'; } } }
@@ -242,6 +260,11 @@
   };
   /* German item texts */
   IT.de = {
+    'signs.certpl': { t: 'Warnliste von CERT Polska', s: {
+        pass: function (d) { return 'Steht nicht auf der öffentlichen Warnliste von CERT Polska' + (certTime(d) ? ' (Liste vom ' + esc(certTime(d)) + ')' : '') + '. ' + ext(CERT_LINK, 'Quelle: CERT Polska'); },
+        fail: function (d) { return certFail(d, 'de'); },
+        info: function () { return 'Die Warnliste von CERT Polska ließ sich gerade nicht laden.'; } },
+      w: 'CERT Polska (das nationale CERT Polens, betrieben von NASK) veröffentlicht eine Liste von Domains für Phishing und Betrug; viele Einträge sind international. Wir laden die ganze Liste und vergleichen auf unserem Server. Die geprüfte Adresse geht also nie an CERT Polska. Nicht gelistet zu sein ist kein Beweis für Sicherheit. Unabhängige Nutzung, keine Partnerschaft mit CERT Polska.' },
     'signs.gsb': { t: 'Google Safe Browsing', s: {
         pass: function () { return 'Google Safe Browsing führt diese Adresse im Moment nicht als mutmaßliches Phishing, Schadsoftware oder unerwünschte Software.'; },
         fail: function (d) { return gsbValid(d) ? gsbFail(d, 'de') : esc(GSB_NA.de.expired); },
@@ -281,7 +304,7 @@
     'tls.redirect': { t: 'Umleitung von http:// auf https://', s: {
         pass: function () { return 'Wer http:// eintippt, landet auf der sicheren Version.'; },
         warn: function (d) { return 'Die http://-Version leitet nicht auf HTTPS um (Status ' + esc(d.status) + ').'; },
-        info: function () { return 'Die http://-Version hat nicht geantwortet oder ließ sich nicht prüfen.'; } }, f: 'Alle http://-Aufrufe mit 301 auf https:// umleiten.' },
+        info: function (d) { return d.sameZone ? 'Von unserem Server aus nicht messbar: Die Seite liegt in derselben Cloudflare-Zone wie Site Check, und Cloudflare überspringt dabei seine Regeln am Rand des Netzes.' : 'Die http://-Version hat nicht geantwortet oder ließ sich nicht prüfen.'; } }, f: 'Alle http://-Aufrufe mit 301 auf https:// umleiten.' },
     'tls.cert': { t: 'Laufzeit des Zertifikats', s: {
         pass: function (d) { return 'Neuestes öffentliches Zertifikat gültig bis ' + esc(fmtDate(d.until)) + ' (' + d.days + ' Tage)' + (d.issuer ? ', ausgestellt von ' + esc(d.issuer) : '') + '.'; },
         warn: function (d) { return 'Das neueste öffentliche Zertifikat läuft in ' + d.days + ' Tagen ab (' + esc(fmtDate(d.until)) + ').'; },
@@ -341,7 +364,7 @@
         info: function () { return 'Für diese Domain ist kein E-Mail-Versand eingerichtet.'; } } },
     'perf.ttfb': { t: 'Antwortzeit', s: { pass: function (d) { return d.ms + ' ms bis zum ersten Byte.'; }, warn: function (d) { return d.ms + ' ms bis zum ersten Byte – etwas langsam.'; }, fail: function (d) { return d.ms + ' ms bis zum ersten Byte – langsam.'; } } },
     'perf.size': { t: 'Seitengröße (HTML)', s: { pass: function (d) { return d.kb + ' KB.'; }, warn: function (d) { return d.kb + ' KB – recht groß.'; }, fail: function (d) { return d.kb + ' KB' + (d.truncated ? '+' : '') + ' – sehr groß.'; } } },
-    'perf.compression': { t: 'Komprimierung', s: { pass: function (d) { return C(d.encoding) + ' wird genutzt.'; }, warn: function () { return 'Die Seite wird unkomprimiert geschickt.'; }, info: function () { return 'Nicht komprimiert (Seite ist winzig).'; } } },
+    'perf.compression': { t: 'Komprimierung', s: { pass: function (d) { return C(d.encoding) + ' wird genutzt.'; }, warn: function () { return 'Die Seite wird unkomprimiert geschickt.'; }, info: function (d) { return d.sameZone ? 'Von unserem Server aus nicht messbar: In derselben Cloudflare-Zone komprimiert Cloudflare nur für Besucher, nicht für unsere eigene Anfrage.' : 'Nicht komprimiert (Seite ist winzig).'; } } },
     'perf.redirects': { t: 'Umleitungen', s: { pass: function (d) { return d.count ? d.count + ' Umleitung.' : 'Keine Umleitung.'; }, warn: function (d) { return d.count + ' Umleitungen vor der Seite – jede kostet Zeit.'; } } },
     'perf.resources': { t: 'Dateien auf der Seite', s: { info: function (d) { return d.scripts + ' Skripte, ' + d.styles + ' Stylesheets, ' + d.images + ' Bilder, ' + d.iframes + ' Frames.'; }, warn: function (d) { return 'Viele Dateien: ' + d.scripts + ' Skripte, ' + d.styles + ' Stylesheets.'; } } },
     'perf.cache': { t: 'Caching', s: { info: function (d) { return d.value ? 'Cache-Control: ' + C(d.value) : 'Kein Cache-Control-Header.'; } } }

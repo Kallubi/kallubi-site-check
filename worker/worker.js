@@ -1,4 +1,4 @@
-/* Kallubi Site Check · Cloudflare Worker (v1.1.0).
+/* Kallubi Site Check · Cloudflare Worker (v1.2.0).
    - GET  /              static page (site/), CSP as HTTP header with per-response nonce, HSTS
    - GET  /api/status    { enabled, limit, remaining, turnstile_sitekey }  (counts nothing)
    - POST /api/check     { url, ts }  -> passive report (see checks.js)
@@ -8,6 +8,7 @@
    per-target-host hourly limit, global daily cap, 10-minute result cache per URL, kill switch CHECK_ENABLED. */
 import { runCheck } from './checks.js';
 import { normalizeInput, GuardError, visitorBucket } from './netguard.js';
+import { certItem } from './warnlist.js';
 import { safeBrowsingItem } from './safebrowsing.js';
 import { score } from './analyze.js';
 
@@ -94,20 +95,25 @@ async function turnstileOk(env, token, request) {
   if (v.action && v.action !== TURNSTILE_ACTION) return false;
   return true;
 }
-/* Google Safe Browsing is merged into every answer (fresh or cached), so a warning is only shown while Google's cache time is valid. */
+/* Live warning lists are merged into every answer (fresh or cached): CERT Polska (always, list matched locally)
+   and Google Safe Browsing (only with GOOGLE_SAFE_BROWSING_KEY; a warning only while Google's cache time is valid). */
+function hostsOf(rep) {
+  const out = [];
+  for (const u of [rep.target.input, ...(rep.target.hops || []).map(h => h.url), rep.target.final]) { try { out.push(new URL(u).hostname); } catch (e) {} }
+  return out;
+}
 async function withSafeBrowsing(rep, env, ctx) {
-  // Off by default: without GOOGLE_SAFE_BROWSING_KEY no Google line is shown and nothing is sent to Google.
-  if (!env.GOOGLE_SAFE_BROWSING_KEY) {
-    const sg = rep.categories.find(c => c.id === 'signs');
-    if (sg) sg.items = sg.items.filter(i => i.id !== 'signs.gsb');
-    rep.verdict = score(rep.categories).verdict;
-    return rep;
-  }
-  const urls = [rep.target.input, ...(rep.target.hops || []).map(h => h.url), rep.target.final];
-  const it = await safeBrowsingItem(urls, env, ctx, sha);
   const signs = rep.categories.find(c => c.id === 'signs');
-  if (signs) { signs.items = signs.items.filter(i => i.id !== 'signs.gsb'); signs.items.unshift(it); }
-  const s = score(rep.categories); rep.verdict = s.verdict;
+  const [cert, gsb] = await Promise.all([
+    certItem(hostsOf(rep), env, ctx).catch(() => ({ id: 'signs.certpl', status: 'info', data: { unavailable: true } })),
+    env.GOOGLE_SAFE_BROWSING_KEY ? safeBrowsingItem([rep.target.input, ...(rep.target.hops || []).map(h => h.url), rep.target.final], env, ctx, sha) : null,
+  ]);
+  if (signs) {
+    signs.items = signs.items.filter(i => i.id !== 'signs.gsb' && i.id !== 'signs.certpl');
+    if (gsb) signs.items.unshift(gsb);
+    if (cert) signs.items.unshift(cert);
+  }
+  rep.verdict = score(rep.categories).verdict;
   return rep;
 }
 

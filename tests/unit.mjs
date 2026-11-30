@@ -1,6 +1,6 @@
 // node tests/unit.mjs  – pure-function tests (no network)
 import assert from 'node:assert/strict';
-import { analyzeHtml, analyzeCsp, analyzeHsts, analyzeHeaders, lookalike, detectLibs, extractTags, score, registrable, cmpVer } from '../worker/analyze.js';
+import { analyzeHtml, analyzeCsp, analyzeHsts, analyzeHeaders, lookalike, detectLibs, extractTags, score, registrable, cmpVer, analyzePerf } from '../worker/analyze.js';
 import { normalizeInput, isPublicV4, isPublicV6 } from '../worker/netguard.js';
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('PASS', name); };
 const item = (r, id) => [...r.items.signs, ...r.items.content, ...r.items.tls].find(i => i.id === id);
@@ -103,5 +103,12 @@ t('score + verdict', () => {
   const cats = [{ id: 'signs', items: [{ id: 'signs.seed', status: 'fail' }] }, { id: 'tls', items: [{ id: 'tls.https', status: 'pass' }] }];
   assert.equal(score(cats).verdict, 'warn'); assert.equal(score(cats).grade, 'A');
   assert.equal(score([{ id: 'tls', items: [{ id: 'tls.https', status: 'fail' }] }]).grade, 'F');
+});
+t('compression: same Cloudflare zone is info (not measurable), elsewhere warn; real compression always pass', () => {
+  const base = { ttfb: 100, bytes: 50 * 1024, truncated: false, redirects: 0, stats: { scripts: 1, styles: 1 }, cacheControl: '' };
+  const c = o => analyzePerf({ ...base, ...o }).find(i => i.id === 'perf.compression');
+  assert.equal(c({ encoding: null }).status, 'warn');
+  assert.equal(c({ encoding: null, sameZone: true }).status, 'info'); assert.equal(c({ encoding: null, sameZone: true }).data.sameZone, true);
+  assert.equal(c({ encoding: 'br', sameZone: true }).status, 'pass'); assert.equal(c({ encoding: 'gzip' }).status, 'pass');
 });
 console.log(`\n${n} unit tests passed`);

@@ -2,7 +2,7 @@
    Target site: only GET/HEAD of public pages, redirects followed manually and re-checked. */
 import { normalizeInput, checkHostname, isPublicV4, isPublicV6, GuardError } from './netguard.js';
 
-export const UA = 'KallubiSiteCheck/1.1 (+https://kallubi-bsv-explorer.de/; passive one-page check)';
+export const UA = 'KallubiSiteCheck/1.2 (+https://kallubi-bsv-explorer.de/; passive one-page check)';
 const DOH = 'https://cloudflare-dns.com/dns-query';
 
 export async function timed(url, init, ms) {

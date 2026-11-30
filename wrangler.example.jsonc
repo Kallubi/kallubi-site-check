@@ -12,6 +12,6 @@
   "assets": { "directory": "./site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": true },
   "durable_objects": { "bindings": [ { "name": "RL", "class_name": "RateLimiter" } ] },
   "migrations": [ { "tag": "v1-site-check-ratelimit", "new_sqlite_classes": ["RateLimiter"] } ],
-  "vars": { "CHECK_ENABLED": "1", "EXPOSED_PROBES": "0", "OWN_HOSTS": "check.kallubi-bsv-explorer.de", "REQUIRE_TURNSTILE": "1", "TURNSTILE_HOSTNAME": "check.kallubi-bsv-explorer.de", "TURNSTILE_SITEKEY": "YOUR_TURNSTILE_SITE_KEY" },
+  "vars": { "CHECK_ENABLED": "1", "EXPOSED_PROBES": "0", "OWN_HOSTS": "check.kallubi-bsv-explorer.de", "REQUIRE_TURNSTILE": "1", "SAME_ZONE": "kallubi-bsv-explorer.de", "TURNSTILE_HOSTNAME": "check.kallubi-bsv-explorer.de", "TURNSTILE_SITEKEY": "YOUR_TURNSTILE_SITE_KEY" },
   "observability": { "enabled": false }
 }

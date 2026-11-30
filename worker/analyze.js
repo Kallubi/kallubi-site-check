@@ -370,7 +370,9 @@ export function analyzePerf(p) {
   const kb = Math.round(p.bytes / 1024);
   out.push({ id: 'perf.size', status: kb <= 500 ? 'pass' : kb <= 1536 ? 'warn' : 'fail', data: { kb, truncated: p.truncated } });
   const enc = (p.encoding || '').toLowerCase();
-  out.push({ id: 'perf.compression', status: /br|gzip|zstd|deflate/.test(enc) ? 'pass' : (kb < 10 ? 'info' : 'warn'), data: { encoding: enc || null } });
+  const packed = /br|gzip|zstd|deflate/.test(enc);
+  // same Cloudflare zone: the edge compresses for visitors, but not for our own subrequest -> not measurable
+  out.push({ id: 'perf.compression', status: packed ? 'pass' : p.sameZone ? 'info' : (kb < 10 ? 'info' : 'warn'), data: { encoding: enc || null, ...(packed || !p.sameZone ? {} : { sameZone: true }) } });
   out.push({ id: 'perf.redirects', status: p.redirects <= 1 ? 'pass' : 'warn', data: { count: p.redirects } });
   out.push({ id: 'perf.resources', status: (p.stats.scripts > 40 || p.stats.styles > 20) ? 'warn' : 'info', data: p.stats });
   const cc = p.cacheControl || '';

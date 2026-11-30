@@ -1,8 +1,8 @@
 # Kallubi Site Check
 
 Free, **passive** website check in the Kallubi look (EN/DE): warning signs of fake sites
-(look-alike domains, very young domains, fields asking for recovery words, fake login
-windows; optional Google Safe Browsing, off by default) plus a technical grade A–F (HTTPS, certificate, security headers,
+(public CERT Polska warning list, look-alike domains, very young domains, fields asking for
+recovery words, fake login windows; optional Google Safe Browsing, off by default) plus a technical grade A–F (HTTPS, certificate, security headers,
 outdated libraries, DNS/e-mail, speed).
 
 Live: <https://check.kallubi-bsv-explorer.de/>
@@ -31,6 +31,19 @@ Part of the independent Kallubi BSV project. Not an official BSV Association pro
 | Abuse / cost | Cloudflare Turnstile (hostname + action verified, fail closed), 20 fresh checks per visitor per UTC day (IPv6 counted per /64), 12 per target host per hour, 3,000 per day in total, 10-minute result cache, kill switch `CHECK_ENABLED`. With `REQUIRE_TURNSTILE=1` a missing secret pauses the tool. |
 | Privacy | No IPs, checked URLs or results are logged or stored. The daily limit uses a salted SHA-256 whose salt is random per day and deleted with the day's rows. `observability` off, no `console.log`. |
 
+## CERT Polska warning list
+
+- Uses the public warning list of [CERT Polska](https://cert.pl/en/warning-list/) (NASK): domains used for phishing and fraud.
+- The whole list (`hole.cert.pl/domains/v2/domains.txt`) is downloaded by the Worker and matched there.
+  **The address a visitor checks is never sent to CERT Polska.**
+- Refreshed at most every 15 minutes (memory + Cache API, conditional request with `ETag`); an older copy is used while
+  refreshing, a copy older than 24 hours is never used. If the list is unavailable the item says so and the check continues.
+- Matching: the host and its parent domains down to the registrable domain (an entry `a.example.com` also covers
+  `b.a.example.com`, never `example.com`). Binary search on the sorted list, about 1 µs per lookup.
+- Wording: "reported to CERT Polska" – a report, not proof. Independent use, no partnership with CERT Polska.
+  Switch off with `CERTPL_ENABLED=0`.
+- Tested: no match among the top 10,000 sites of the Tranco list.
+
 ## Google Safe Browsing (optional, off by default)
 
 - **Off unless you set a key.** Without the Worker secret `GOOGLE_SAFE_BROWSING_KEY` the tool
@@ -57,6 +70,8 @@ server running `python3 tests/e2e.py`, `python3 tests/e2e-warnings.py`,
 `python3 tests/e2e-engines.py` (Chromium, Firefox, WebKit; Playwright). The e2e tests above
 expect the Safe Browsing mock; `python3 tests/e2e-nogsb.py <url>` checks the default mode
 without a key (no Google line, nothing sent to Google).
+`node tests/warnlist.mjs` tests the warning list offline; `python3 tests/e2e-certpl.py` needs
+`python3 tests/certpl-mock.py &` and a dev server with `--var CERTPL_TEST_URL:http://127.0.0.1:18860/list.txt`.
 
 ## Deploy
 

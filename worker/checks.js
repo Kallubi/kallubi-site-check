@@ -8,6 +8,8 @@ export async function runCheck(inputUrl, env, ownHosts) {
   const t0 = Date.now();
   const host = inputUrl.hostname.toLowerCase();
   const reg = registrable(host);
+  const zone = String((env && env.SAME_ZONE) || '').toLowerCase();
+  const inZone = h => !!zone && (h === zone || h.endsWith('.' + zone));
   // things that do not touch the target site run in parallel with the page load
   const sideP = Promise.all([
     ctLookup(host, reg), rdapLookup(reg),
@@ -32,6 +34,7 @@ export async function runCheck(inputUrl, env, ownHosts) {
 
   const final = page.finalUrl; const https = final.protocol === 'https:';
   const fhost = final.hostname.toLowerCase();
+  const sameZone = inZone(fhost);
   // second requests to the target: http->https redirect, security.txt, robots.txt (same host only)
   const origin = final.origin;
   const tasks = [
@@ -67,7 +70,10 @@ export async function runCheck(inputUrl, env, ownHosts) {
   cats.tls.push({ id: 'tls.https', status: https ? 'pass' : 'fail', data: { tlsError: pageErr === 'tls_error' || (!!httpFallback && inputUrl.protocol === 'https:'), status: page.status } });
   if (httpR) {
     const loc = httpR.location || '';
-    cats.tls.push({ id: 'tls.redirect', status: httpR.status >= 300 && httpR.status < 400 && /^https:\/\//i.test(loc) ? 'pass' : (httpR.status === 0 || httpR.status >= 500) ? 'info' : 'warn', data: { status: httpR.status } });
+    const redirOk = httpR.status >= 300 && httpR.status < 400 && /^https:\/\//i.test(loc);
+    // same Cloudflare zone as this checker: the zone's edge rules (e.g. "Always Use HTTPS") are skipped for our own subrequest -> not measurable
+    if (!redirOk && sameZone) cats.tls.push({ id: 'tls.redirect', status: 'info', data: { status: httpR.status, sameZone: true } });
+    else cats.tls.push({ id: 'tls.redirect', status: redirOk ? 'pass' : (httpR.status === 0 || httpR.status >= 500) ? 'info' : 'warn', data: { status: httpR.status } });
   } else if (page.hops.length) {
     const firstHttp = page.hops[0].url.startsWith('http:');
     cats.tls.push({ id: 'tls.redirect', status: firstHttp && https ? 'pass' : 'info', data: { viaHops: true } });
@@ -117,7 +123,7 @@ export async function runCheck(inputUrl, env, ownHosts) {
   cats.dns.push({ id: 'dns.email', status: hasMx ? (spf && dm ? 'pass' : 'warn') : (spf || dm ? 'pass' : 'info'), data: { mx: !!hasMx, spf: !!spf, dmarc: !!dm, policy: pol } });
 
   /* ---- performance (measured from the checking server, not your device) ---- */
-  cats.perf.push(...analyzePerf({ ttfb: page.ttfb, bytes: page.body.bytes, truncated: page.body.truncated, encoding: page.headers.get('content-encoding'),
+  cats.perf.push(...analyzePerf({ sameZone, ttfb: page.ttfb, bytes: page.body.bytes, truncated: page.body.truncated, encoding: page.headers.get('content-encoding'),
     redirects: page.hops.length, stats: html.stats, cacheControl: page.headers.get('cache-control') }));
 
   const categories = Object.entries(cats).map(([id, items]) => ({ id, items }));

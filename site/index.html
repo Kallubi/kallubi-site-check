@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; object-src 'none'"/>
-<meta name="kallubi-build" content="2026-11-30-site-check-1.1.0"/>
+<meta name="kallubi-build" content="2026-11-30-site-check-1.2.0"/>
 <title>Kallubi Site Check · Check a website before you trust it</title>
 <meta name="description" content="Free, passive website check by Kallubi: warning signs for fake sites, HTTPS and certificate, security headers, outdated libraries, DNS and speed. No attacks, no scans, no IP logging."/>
 <meta name="theme-color" content="#09090d"/>
@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" href="/fonts/Inter-latin-400.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
 <link rel="preload" href="/fonts/Inter-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-<link rel="stylesheet" href="/check.css?v=1.1.0"/>
+<link rel="stylesheet" href="/check.css?v=1.2.0"/>
 </head>
 <body>
 <a class="sc-skip" href="#scMain" data-i="skip">Skip to the check</a>
@@ -93,7 +93,7 @@
   <section class="sc-about" id="scAbout">
     <h2 data-i="whatH">What we check</h2>
     <div class="sc-grid">
-      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚠</span><h3 data-i="f1h">Warning signs</h3><p data-i="f1p">Look-alike names, very young domains, fields asking for recovery words, fake login windows.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚠</span><h3 data-i="f1h">Warning signs</h3><p data-i="f1p">Public warning list (CERT Polska), look-alike names, very young domains, fields asking for recovery words, fake login windows.</p></article>
       <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">🔒</span><h3 data-i="f2h">HTTPS &amp; certificate</h3><p data-i="f2p">Encryption, redirect to HTTPS, certificate lifetime from public CT logs, HSTS, mixed content.</p></article>
       <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">🛡</span><h3 data-i="f3h">Security headers</h3><p data-i="f3p">Content Security Policy, clickjacking protection, nosniff, referrer and permissions policy, cookies.</p></article>
       <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">{ }</span><h3 data-i="f4h">Code &amp; libraries</h3><p data-i="f4p">Outdated JavaScript libraries with known flaws, scripts from other servers without integrity check.</p></article>
@@ -107,7 +107,7 @@
         <li data-i="fair1">Passive only: one page load plus robots.txt and security.txt – no port scans, no attacks, no logins.</li>
         <li data-i="fair2">Privacy: we do not store your IP address, the addresses you check or your results. The daily limit uses a salted fingerprint that is deleted every day. A report stays in a short cache for 10 minutes, linked only to the checked address, never to you.</li>
         <li data-i="fair3">Abuse protection: Cloudflare Turnstile, a daily limit per visitor and a limit per checked site.</li>
-        <li data-i="fair4">To answer, the domain name (never your data) goes to Cloudflare DNS, SSLMate Cert Spotter (certificates) and rdap.org (domain age). <span class="sc-gsb-only" data-i="fair4g" hidden>The checked address without its query part goes to Google Safe Browsing.</span></li>
+        <li data-i="fair4">To answer, the domain name (never your data) goes to Cloudflare DNS, SSLMate Cert Spotter (certificates) and rdap.org (domain age). The public warning list of CERT Polska is downloaded as a whole; the address you check is never sent there. <span class="sc-gsb-only" data-i="fair4g" hidden>The checked address without its query part goes to Google Safe Browsing.</span></li>
       </ul>
       <p class="sc-gsb-note sc-gsb-only" data-i="gsbNote" hidden>About Google Safe Browsing: Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.</p>
     </div>
@@ -118,12 +118,12 @@
 
 <footer class="sc-foot">
   <div class="sc-wrap sc-foot-in">
-    <span class="sc-foot-brand"><img src="/media/kallubi-mark.svg" alt="" width="16" height="22"/> Kallubi Site Check <span class="sc-ver">1.1.0</span></span>
+    <span class="sc-foot-brand"><img src="/media/kallubi-mark.svg" alt="" width="16" height="22"/> Kallubi Site Check <span class="sc-ver">1.2.0</span></span>
     <span data-i="footNote">Passive checks · no IP logging · part of the Kallubi BSV ecosystem</span>
     <nav class="sc-foot-nav" aria-label="Kallubi"><a href="https://kallubi-bsv-explorer.de/" data-href="https://kallubi-bsv-explorer.de/">Explorer</a> · <a href="https://kallubi-bsv-explorer.de/live" data-href="https://kallubi-bsv-explorer.de/live">Live</a> · <a href="https://kallubi-bsv-explorer.de/recovery" data-href="https://kallubi-bsv-explorer.de/recovery">Recovery Guide</a> · <a href="https://kallubi-bsv-explorer.de/?tool=paybutton" data-href="https://kallubi-bsv-explorer.de/?tool=paybutton">Pay Button</a></nav>
     <span class="sc-foot-links"><a href="https://kallubi-bsv-explorer.de/datenschutz" data-href="https://kallubi-bsv-explorer.de/datenschutz" data-i="privacy">Privacy</a> · <a href="https://kallubi-bsv-explorer.de/rechtliches" data-href="https://kallubi-bsv-explorer.de/rechtliches" data-i="legal">Legal notice</a></span>
   </div>
 </footer>
-<script src="/check.js?v=1.1.0" defer></script>
+<script src="/check.js?v=1.2.0" defer></script>
 </body>
 </html>
