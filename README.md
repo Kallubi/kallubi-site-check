@@ -5,7 +5,7 @@ Free, **passive** website check in the Kallubi look (EN/DE): warning signs of fa
 windows; optional Google Safe Browsing, off by default) plus a technical grade A–F (HTTPS, certificate, security headers,
 outdated libraries, DNS/e-mail, speed).
 
-Live (after release): `https://check.kallubi-bsv-explorer.de/`
+Live: <https://check.kallubi-bsv-explorer.de/>
 Part of the independent Kallubi BSV project. Not an official BSV Association product.
 
 > **Never "safe".** "No warning signs found" only means our automatic, passive checks found
