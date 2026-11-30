@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 – 2026-12
+- Quotation marks now follow the page language (English “…”, German „…“) for the page title and brand names in the report. New test `tests/e2e-quotes.py`.
+
 ## 1.2.0 – 2026-12
 - CERT Polska warning list: whole list downloaded and matched in the Worker (the checked address is never sent), host + parent domains, 15-minute refresh, graceful when unavailable, EN/DE.
 - Fix: for sites in the same Cloudflare zone as the checker (`SAME_ZONE`), compression and the http→https redirect are shown as "not measurable from our server" instead of a wrong deduction (Cloudflare skips its edge rules for same-zone subrequests).

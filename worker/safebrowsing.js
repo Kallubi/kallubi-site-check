@@ -39,7 +39,7 @@ async function lookupV5(urls, key, env) {   // note: v5 answers protobuf unless 
   return { threats, ttl: parseDuration(j.cacheDuration) };
 }
 async function lookupV4(urls, key, env) {
-  const body = { client: { clientId: 'kallubi-site-check', clientVersion: '1.2.0' }, threatInfo: { threatTypes: TYPES, platformTypes: ['ANY_PLATFORM'], threatEntryTypes: ['URL'], threatEntries: urls.map(url => ({ url })) } };
+  const body = { client: { clientId: 'kallubi-site-check', clientVersion: '1.2.1' }, threatInfo: { threatTypes: TYPES, platformTypes: ['ANY_PLATFORM'], threatEntryTypes: ['URL'], threatEntries: urls.map(url => ({ url })) } };
   const r = await call(endpoint(env, '/v4/threatMatches:find') || V4, { method: 'POST', headers: { 'X-Goog-Api-Key': key, 'Content-Type': 'application/json', 'User-Agent': 'KallubiSiteCheck/1.1' }, body: JSON.stringify(body) }, 4000);
   if (!r.ok) return { error: r.status === 429 ? 'quota' : (r.status === 400 || r.status === 403) ? 'key' : 'service' };
   const j = await r.json().catch(() => null); if (!j || typeof j !== 'object') return { error: 'service' };

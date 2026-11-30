@@ -1,4 +1,4 @@
-/* Kallubi Site Check 1.2.0 · page logic. No inline JS, no third-party code except Cloudflare Turnstile (only when configured).
+/* Kallubi Site Check 1.2.1 · page logic. No inline JS, no third-party code except Cloudflare Turnstile (only when configured).
    All values from the report are escaped before they reach the page. */
 (function () {
   'use strict';
@@ -97,10 +97,13 @@
     }
   };
 
+  /* Language-appropriate quotation marks: DE „…“, EN “…”. */
+  function quote(x, L) { return L === 'de' ? '\u201E' + x + '\u201C' : '\u201C' + x + '\u201D'; }
+
   /* Item texts: t = title, s = { status: detail }, w = why it matters, f = tip for the owner. d = report data. */
   function mlist(d, L) {
     return (d.matches || []).map(function (m) {
-      var o = C(m.official), b = '„' + esc(m.brand) + '“';
+      var o = C(m.official), b = quote(esc(m.brand), L);
       if (L === 'de') return { homoglyph: 'nutzt verwechselbare Buchstaben von ' + o, typo: 'ist nur einen Tippfehler von ' + o + ' entfernt', subdomain: 'stellt ' + b + ' vor eine fremde Domain (offiziell: ' + o + ')',
         other_tld: 'nutzt den Namen von ' + o + ', aber mit anderer Endung', contains: 'enthält den Markennamen ' + b + ' (offizielle Seite: ' + o + ')' }[m.kind];
       return { homoglyph: 'uses look-alike letters of ' + o, typo: 'is just one typo away from ' + o, subdomain: 'puts ' + b + ' in front of another domain (official: ' + o + ')',
@@ -509,7 +512,7 @@
     var when = new Date(rep.checked_at).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
     var h = '<div class="sc-card sc-sum"><div>' +
       '<span class="sc-verdict ' + v[0] + '"><span class="ico" aria-hidden="true">' + v[1] + '</span>' + esc(v[2]) + '</span>' +
-      '<h2>' + esc(t.unicode || t.host).replace(/\./g, '.<wbr>') + '</h2>' + (t.title ? '<p class="sc-ptitle">„' + esc(t.title) + '“</p>' : '<p class="sc-ptitle"></p>') +
+      '<h2>' + esc(t.unicode || t.host).replace(/\./g, '.<wbr>') + '</h2>' + (t.title ? '<p class="sc-ptitle">' + quote(esc(t.title), lang) + '</p>' : '<p class="sc-ptitle"></p>') +
       '<p class="sc-ptitle">' + esc(v[3]) + '</p>' +
       '<ul class="sc-meta"><li>' + esc(u('final')) + ': <code>' + esc(t.final) + '</code></li><li>' + esc(u('status')) + ': <b>' + esc(t.status) + '</b></li>' +
       (t.hops && t.hops.length ? '<li>' + esc(u('redirects')) + ': <b>' + t.hops.length + '</b></li>' : '') +

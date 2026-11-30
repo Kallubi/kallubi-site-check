@@ -1,4 +1,4 @@
-/* Kallubi Site Check · Cloudflare Worker (v1.2.0).
+/* Kallubi Site Check · Cloudflare Worker (v1.2.1).
    - GET  /              static page (site/), CSP as HTTP header with per-response nonce, HSTS
    - GET  /api/status    { enabled, limit, remaining, turnstile_sitekey }  (counts nothing)
    - POST /api/check     { url, ts }  -> passive report (see checks.js)
