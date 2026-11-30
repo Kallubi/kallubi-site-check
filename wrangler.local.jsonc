@@ -1,0 +1,12 @@
+// LOCAL ONLY (wrangler dev). Never deploy with this file.
+{
+  "name": "kallubi-site-check-local",
+  "compatibility_date": "2026-10-14",
+  "main": "./worker/worker.js",
+  "workers_dev": false,
+  "assets": { "directory": "./site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": true },
+  "durable_objects": { "bindings": [ { "name": "RL", "class_name": "RateLimiter" } ] },
+  "migrations": [ { "tag": "v1-site-check-ratelimit", "new_sqlite_classes": ["RateLimiter"] } ],
+  "vars": { "CHECK_ENABLED": "1", "EXPOSED_PROBES": "0", "OWN_HOSTS": "check.kallubi-bsv-explorer.de" },
+  "observability": { "enabled": false }
+}

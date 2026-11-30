@@ -1,0 +1,9 @@
+{
+  "name": "kallubi-site-check",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Free passive website check (warning signs + technical grade) as a Cloudflare Worker",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": { "test": "node tests/unit.mjs && node tests/security.mjs" }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; object-src 'none'"/>
+<meta name="kallubi-build" content="2026-11-30-site-check-1.1.0"/>
+<title>Kallubi Site Check · Check a website before you trust it</title>
+<meta name="description" content="Free, passive website check by Kallubi: warning signs for fake sites, HTTPS and certificate, security headers, outdated libraries, DNS and speed. No attacks, no scans, no IP logging."/>
+<meta name="theme-color" content="#09090d"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Kallubi"/>
+<meta property="og:title" content="Kallubi Site Check"/>
+<meta property="og:description" content="Check a website before you trust it. Passive, free, privacy-friendly."/>
+<meta property="og:url" content="https://check.kallubi-bsv-explorer.de/"/>
+<meta property="og:image" content="https://check.kallubi-bsv-explorer.de/media/kallubi-share-1200x630.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://check.kallubi-bsv-explorer.de/"/>
+<link rel="alternate" hreflang="en" href="https://check.kallubi-bsv-explorer.de/"/>
+<link rel="alternate" hreflang="de" href="https://check.kallubi-bsv-explorer.de/?lang=de"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="preload" href="/fonts/Inter-latin-400.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+<link rel="preload" href="/fonts/Inter-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+<link rel="stylesheet" href="/check.css?v=1.1.0"/>
+</head>
+<body>
+<a class="sc-skip" href="#scMain" data-i="skip">Skip to the check</a>
+<header class="sc-head">
+  <div class="sc-wrap sc-head-in">
+    <a class="sc-brand" href="https://kallubi-bsv-explorer.de/" title="Kallubi BSV Explorer">
+      <img class="sc-logo" src="/media/kallubi-mark.svg" alt="Kallubi" width="34" height="46" decoding="async"/>
+      <span class="sc-brand-txt"><span class="sc-title">Kallubi <b>Site Check</b></span><span class="sc-sub" data-i="brandSub">Explorer tool</span></span>
+    </a>
+    <nav class="sc-nav" aria-label="Kallubi">
+      <a href="https://kallubi-bsv-explorer.de/" data-href="https://kallubi-bsv-explorer.de/">Explorer</a>
+      <a href="https://kallubi-bsv-explorer.de/live" data-href="https://kallubi-bsv-explorer.de/live">Live</a>
+      <a href="https://kallubi-bsv-explorer.de/recovery" data-href="https://kallubi-bsv-explorer.de/recovery">Recovery Guide</a>
+      <a href="https://kallubi-bsv-explorer.de/?tool=paybutton" data-href="https://kallubi-bsv-explorer.de/?tool=paybutton">Pay Button</a>
+      <a href="/" aria-current="page">Site Check</a>
+    </nav>
+    <div class="sc-lang" role="group" aria-label="Language">
+      <button type="button" class="sc-lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="sc-lang-btn" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+</header>
+
+<main id="scMain" class="sc-wrap">
+  <section class="sc-hero" id="scHero">
+    <p class="sc-eyebrow" data-i="eyebrow">Explorer tool · Website check</p>
+    <h1><span data-i="h1a">Check a website</span><br/><span class="sc-gold" data-i="h1b">before you trust it.</span></h1>
+    <p class="sc-lead" data-i="lead">Warning signs of fake sites, HTTPS, security headers, outdated code, DNS and speed – in one passive check. We load the public page once, like a normal visitor. No attacks, no scans.</p>
+
+    <form class="sc-form" id="scForm" novalidate>
+      <label class="sc-label" for="scUrl" data-i="label">Website address</label>
+      <div class="sc-field">
+        <svg class="sc-field-ico" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="scUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="2000" placeholder="example.com" aria-describedby="scHint scErr"/>
+        <button class="sc-btn" id="scGo" type="submit"><span data-i="go">Check</span></button>
+      </div>
+      <p class="sc-hint" id="scHint"><span data-i="hint">Only the start page is loaded. Results are cached for 10 minutes.</span> <span id="scQuota" class="sc-quota"></span></p>
+      <p class="sc-err hidden" id="scErr" role="alert"></p>
+      <div class="sc-examples" aria-label="Examples"><span data-i="try">Try:</span>
+        <button type="button" class="sc-chip" data-ex="kallubi-bsv-explorer.de">kallubi-bsv-explorer.de</button>
+        <button type="button" class="sc-chip" data-ex="whatsonchain.com">whatsonchain.com</button>
+        <button type="button" class="sc-chip" data-ex="example.com">example.com</button>
+      </div>
+      <div id="scTs" class="sc-ts hidden"></div>
+    </form>
+  </section>
+
+  <section class="sc-loading hidden" id="scLoading" aria-live="polite">
+    <div class="sc-card sc-load-card">
+      <div class="sc-spinner" aria-hidden="true"></div>
+      <div>
+        <p class="sc-load-title"><span data-i="loading">Checking</span> <b id="scLoadHost"></b> …</p>
+        <ol class="sc-steps" id="scSteps">
+          <li data-i="step1">Check the address and DNS</li>
+          <li data-i="step2">Load the start page once</li>
+          <li data-i="step3">Look up the certificate in public logs</li>
+          <li data-i="step4">Read headers, code and forms</li>
+          <li data-i="step5">Put the report together</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-result hidden" id="scResult" aria-live="polite" tabindex="-1"></section>
+
+  <section class="sc-about" id="scAbout">
+    <h2 data-i="whatH">What we check</h2>
+    <div class="sc-grid">
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚠</span><h3 data-i="f1h">Warning signs</h3><p data-i="f1p">Look-alike names, very young domains, fields asking for recovery words, fake login windows.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">🔒</span><h3 data-i="f2h">HTTPS &amp; certificate</h3><p data-i="f2p">Encryption, redirect to HTTPS, certificate lifetime from public CT logs, HSTS, mixed content.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">🛡</span><h3 data-i="f3h">Security headers</h3><p data-i="f3p">Content Security Policy, clickjacking protection, nosniff, referrer and permissions policy, cookies.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">{ }</span><h3 data-i="f4h">Code &amp; libraries</h3><p data-i="f4p">Outdated JavaScript libraries with known flaws, scripts from other servers without integrity check.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">◎</span><h3 data-i="f5h">DNS &amp; e-mail</h3><p data-i="f5p">DNSSEC, CAA, IPv6, SPF and DMARC against fake e-mails in the site's name.</p></article>
+      <article class="sc-card sc-feat"><span class="sc-feat-ico" aria-hidden="true">⚡</span><h3 data-i="f6h">Speed</h3><p data-i="f6p">Response time, page size, compression and redirects – measured from our server.</p></article>
+    </div>
+
+    <div class="sc-card sc-fair">
+      <h2 data-i="fairH">Fair and private</h2>
+      <ul class="sc-ticks">
+        <li data-i="fair1">Passive only: one page load plus robots.txt and security.txt – no port scans, no attacks, no logins.</li>
+        <li data-i="fair2">Privacy: we do not store your IP address, the addresses you check or your results. The daily limit uses a salted fingerprint that is deleted every day. A report stays in a short cache for 10 minutes, linked only to the checked address, never to you.</li>
+        <li data-i="fair3">Abuse protection: Cloudflare Turnstile, a daily limit per visitor and a limit per checked site.</li>
+        <li data-i="fair4">To answer, the domain name (never your data) goes to Cloudflare DNS, SSLMate Cert Spotter (certificates) and rdap.org (domain age). <span class="sc-gsb-only" data-i="fair4g" hidden>The checked address without its query part goes to Google Safe Browsing.</span></li>
+      </ul>
+      <p class="sc-gsb-note sc-gsb-only" data-i="gsbNote" hidden>About Google Safe Browsing: Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.</p>
+    </div>
+
+    <p class="sc-disclaimer" id="scDisclaimer" data-i="disc">Important: Kallubi Site Check never says a site is "safe". "No warning signs found" only means our automatic, passive checks found nothing at this moment. Scammers change sites quickly. Never enter recovery words or private keys on any website. No liability for decisions based on this report.</p>
+  </section>
+</main>
+
+<footer class="sc-foot">
+  <div class="sc-wrap sc-foot-in">
+    <span class="sc-foot-brand"><img src="/media/kallubi-mark.svg" alt="" width="16" height="22"/> Kallubi Site Check <span class="sc-ver">1.1.0</span></span>
+    <span data-i="footNote">Passive checks · no IP logging · part of the Kallubi BSV ecosystem</span>
+    <nav class="sc-foot-nav" aria-label="Kallubi"><a href="https://kallubi-bsv-explorer.de/" data-href="https://kallubi-bsv-explorer.de/">Explorer</a> · <a href="https://kallubi-bsv-explorer.de/live" data-href="https://kallubi-bsv-explorer.de/live">Live</a> · <a href="https://kallubi-bsv-explorer.de/recovery" data-href="https://kallubi-bsv-explorer.de/recovery">Recovery Guide</a> · <a href="https://kallubi-bsv-explorer.de/?tool=paybutton" data-href="https://kallubi-bsv-explorer.de/?tool=paybutton">Pay Button</a></nav>
+    <span class="sc-foot-links"><a href="https://kallubi-bsv-explorer.de/datenschutz" data-href="https://kallubi-bsv-explorer.de/datenschutz" data-i="privacy">Privacy</a> · <a href="https://kallubi-bsv-explorer.de/rechtliches" data-href="https://kallubi-bsv-explorer.de/rechtliches" data-i="legal">Legal notice</a></span>
+  </div>
+</footer>
+<script src="/check.js?v=1.1.0" defer></script>
+</body>
+</html>

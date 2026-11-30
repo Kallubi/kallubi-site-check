@@ -1,0 +1,5 @@
+# Kallubi Site Check public export: default gitleaks rules, no allowlist needed.
+title = "Kallubi Site Check"
+
+[extend]
+useDefault = true

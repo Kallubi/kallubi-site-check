@@ -1,0 +1,25 @@
+Kallubi Site Check
+Copyright 2026 The Kallubi Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The name "Kallubi" and the Kallubi logos (site/media/, favicons) are not
+licensed under the Apache License. Please do not use them for other projects.
+
+Third-party material:
+
+  - Inter font (site/fonts/*.woff2)
+    SIL Open Font License 1.1, Copyright 2016 The Inter Project Authors.
+    Licence text: site/fonts/OFL.txt
+  - Cloudflare Turnstile is loaded from challenges.cloudflare.com at runtime
+    (not bundled, Cloudflare terms apply).
+
+External services used at runtime (only the checked domain or address is sent,
+never visitor data): Cloudflare DNS over HTTPS, SSLMate Cert Spotter,
+rdap.org, Google Safe Browsing (optional).
+
+Google Safe Browsing: warnings derived from it carry the line
+"Advisory provided by Google" with a link to
+https://developers.google.com/safe-browsing/v4/advisory, as required by
+Google's usage rules. The Safe Browsing API is for non-commercial use only;
+this tool is free and has no ads. Commercial forks must use Google Web Risk.

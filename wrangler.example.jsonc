@@ -1,0 +1,17 @@
+// Production config (check.kallubi-bsv-explorer.de). Secrets only via `wrangler secret put`.
+// Own worker on its own subdomain, like pay.kallubi-bsv-explorer.de: an outage here never touches the explorer.
+// Secrets (set with `wrangler secret put`, never in this file): TURNSTILE_SECRET, GOOGLE_SAFE_BROWSING_KEY (optional)
+// REQUIRE_TURNSTILE=1: without TURNSTILE_SECRET the tool pauses itself (fail closed).
+{
+  "name": "kallubi-site-check",
+  "compatibility_date": "2026-10-14",
+  "main": "./worker/worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [ { "pattern": "check.kallubi-bsv-explorer.de", "custom_domain": true } ],
+  "assets": { "directory": "./site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": true },
+  "durable_objects": { "bindings": [ { "name": "RL", "class_name": "RateLimiter" } ] },
+  "migrations": [ { "tag": "v1-site-check-ratelimit", "new_sqlite_classes": ["RateLimiter"] } ],
+  "vars": { "CHECK_ENABLED": "1", "EXPOSED_PROBES": "0", "OWN_HOSTS": "check.kallubi-bsv-explorer.de", "REQUIRE_TURNSTILE": "1", "TURNSTILE_HOSTNAME": "check.kallubi-bsv-explorer.de", "TURNSTILE_SITEKEY": "YOUR_TURNSTILE_SITE_KEY" },
+  "observability": { "enabled": false }
+}
